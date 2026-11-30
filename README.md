@@ -102,3 +102,59 @@ Historical modes remain frozen until another mode is selected.
 
 ## Project Version
 Version 2.0
+## Dashboard Screenshots
+
+All 17 screenshots of the Linux Server Monitoring Dashboard V2.0.
+
+## Dashboard Screenshots
+
+### Screenshot 1
+![Screenshot 1](screenshots/Screenshot%20From%202026-11-30%2016-21-20.png)
+
+### Screenshot 2
+![Screenshot 2](screenshots/Screenshot%20From%202026-11-30%2016-21-35.png)
+
+### Screenshot 3
+![Screenshot 3](screenshots/Screenshot%20From%202026-11-30%2016-21-50.png)
+
+### Screenshot 4
+![Screenshot 4](screenshots/Screenshot%20From%202026-11-30%2016-22-01.png)
+
+### Screenshot 5
+![Screenshot 5](screenshots/Screenshot%20From%202026-11-30%2016-22-16.png)
+
+### Screenshot 6
+![Screenshot 6](screenshots/Screenshot%20From%202026-11-30%2016-25-31.png)
+
+### Screenshot 7
+![Screenshot 7](screenshots/Screenshot%20From%202026-11-30%2016-25-44.png)
+
+### Screenshot 8
+![Screenshot 8](screenshots/Screenshot%20From%202026-11-30%2016-25-58.png)
+
+### Screenshot 9
+![Screenshot 9](screenshots/Screenshot%20From%202026-11-30%2016-26-08.png)
+
+### Screenshot 10
+![Screenshot 10](screenshots/Screenshot%20From%202026-11-30%2016-26-14.png)
+
+### Screenshot 11
+![Screenshot 11](screenshots/Screenshot%20From%202026-11-30%2016-26-34.png)
+
+### Screenshot 12
+![Screenshot 12](screenshots/Screenshot%20From%202026-11-30%2016-26-46.png)
+
+### Screenshot 13
+![Screenshot 13](screenshots/Screenshot%20From%202026-11-30%2016-26-54.png)
+
+### Screenshot 14
+![Screenshot 14](screenshots/Screenshot%20From%202026-11-30%2016-27-58.png)
+
+### Screenshot 15
+![Screenshot 15](screenshots/Screenshot%20From%202026-11-30%2016-28-09.png)
+
+### Screenshot 16
+![Screenshot 16](screenshots/Screenshot%20From%202026-11-30%2016-28-21.png)
+
+### Screenshot 17
+![Screenshot 17](screenshots/Screenshot%20From%202026-11-30%2016-29-14.png)
