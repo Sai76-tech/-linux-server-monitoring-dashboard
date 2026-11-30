@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Linux Server Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Linux Server Monitoring Dashboard</h1>
+            <p>Real-Time System Monitoring</p>
+        </div>
+
+        <div class="server-status" id="status">
+            ● Server Connected
+        </div>
+
+        <div class="update-info">
+            Last Updated: <span id="last-updated">Waiting...</span>
+        </div>
+    </header>
+
+    <section class="server-info">
+        <h2>Server Information</h2>
+
+        <p>Hostname: <span id="hostname">Loading...</span></p>
+
+        <p>Operating System: <span id="os">Loading...</span></p>
+    </section>
+
+    <section class="metrics-section">
+        <h2>System Metrics</h2>
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+                <h3>CPU Usage</h3>
+                <p><span id="cpu">0</span>%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>RAM Usage</h3>
+                <p><span id="ram">0</span>%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Available RAM</h3>
+                <p><span id="ram-available">0</span> GB</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Disk Usage</h3>
+                <p><span id="disk">0</span>%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Server Uptime</h3>
+                <p id="uptime">Loading...</p>
+            </div>
+
+            <!-- CPU Cores -->
+            <div class="metric-card">
+                <h3>CPU Cores</h3>
+                <p><span id="cpu-cores">0</span></p>
+            </div>
+
+            <!-- Total RAM -->
+            <div class="metric-card">
+                <h3>Total RAM</h3>
+                <p><span id="total-ram">0</span> GB</p>
+            </div>
+
+            <!-- Total Disk -->
+            <div class="metric-card">
+                <h3>Total Disk Capacity</h3>
+                <p><span id="total-disk">0</span> GB</p>
+            </div>
+
+            <!-- Network Upload -->
+            <div class="metric-card">
+                <h3>Network Upload</h3>
+                <p><span id="network-sent">0</span> MB</p>
+            </div>
+
+            <!-- Network Download -->
+            <div class="metric-card">
+                <h3>Network Download</h3>
+                <p><span id="network-received">0</span> MB</p>
+            </div>
+
+            <!-- Upload Speed -->
+            <div class="metric-card">
+                <h3>Upload Speed</h3>
+                <p><span id="upload-speed">0</span> KB/s</p>
+            </div>
+
+            <!-- Download Speed -->
+            <div class="metric-card">
+                <h3>Download Speed</h3>
+                <p><span id="download-speed">0</span> KB/s</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="resource-section">
+        <h2>Resource Overview</h2>
+
+        <div class="resource-item">
+            <div class="resource-label">
+                <span>CPU Usage</span>
+                <span id="cpu-value">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="cpu-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="resource-item">
+            <div class="resource-label">
+                <span>RAM Usage</span>
+                <span id="ram-value">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="ram-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="resource-item">
+            <div class="resource-label">
+                <span>Disk Usage</span>
+                <span id="disk-value">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="disk-bar" class="progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Monitoring Charts -->
+    <section class="charts-section">
+
+        <h2>Historical Monitoring</h2>
+
+        <!-- Monitoring Mode Buttons -->
+        <div class="history-filters">
+
+            <button
+                class="active live-button"
+                data-mode="live"
+                onclick="startLiveMode()">
+                LIVE
+            </button>
+
+            <button
+                data-mode="history-1"
+                onclick="loadHistory(1)">
+                Last 1 Hour
+            </button>
+
+            <button
+                data-mode="history-24"
+                onclick="loadHistory(24)">
+                Last 24 Hours
+            </button>
+
+            <button
+                data-mode="history-168"
+                onclick="loadHistory(168)">
+                Last 7 Days
+            </button>
+
+        </div>
+
+        <!-- CPU History Chart -->
+        <div class="chart-container">
+            <h3>CPU Usage History</h3>
+            <canvas id="cpuChart"></canvas>
+        </div>
+
+        <!-- RAM History Chart -->
+        <div class="chart-container">
+            <h3>RAM Usage History</h3>
+            <canvas id="ramChart"></canvas>
+        </div>
+
+        <!-- Network History Chart -->
+        <div class="chart-container">
+            <h3>Network Speed History</h3>
+            <canvas id="networkChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
+
