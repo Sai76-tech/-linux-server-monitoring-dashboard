@@ -1,8 +1,9 @@
 import sqlite3
+from pathlib import Path
+DB_PATH = Path(__file__).resolve().parent / "monitoring.db"
 
 def create_database():
-    connection = sqlite3.connect("monitoring.db")
-
+    connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
 
     cursor.execute("""

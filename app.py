@@ -4,12 +4,14 @@ import socket
 import platform
 from datetime import datetime
 import sqlite3
+from pathlib import Path
 
 app = Flask(__name__)
+DB_PATH = Path(__file__).resolve().parent / "monitoring.db"
 
 # Save Metrics in SQLite Database
 def save_metrics(data):
-    connection = sqlite3.connect("monitoring.db")
+    connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -56,7 +58,7 @@ def history():
             "error": "Invalid time range"
         }), 400
 
-    connection = sqlite3.connect("monitoring.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
 
     cursor = connection.cursor()
