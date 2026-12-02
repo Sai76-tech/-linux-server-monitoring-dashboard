@@ -126,6 +126,10 @@ All 17 screenshots of the Linux Server Monitoring Dashboard V2.0.
 
 ## Dashboard Screenshots
 
+## Login Page
+
+![Login Page](screenshots/Screenshot%202026-12-02%20140239.png)
+
 ### Screenshot 1
 ![Screenshot 1](screenshots/Screenshot%20From%202026-11-30%2016-21-20.png)
 
