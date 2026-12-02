@@ -7,6 +7,9 @@ A web-based Linux Server Monitoring Dashboard built using Python, Flask, SQLite,
 
 [Open Live Dashboard](https://linux-server-monitoring-dashboard.onrender.com)
 
+Username:sai
+Password:sainathsainath
+
 Hosted on Render.
 ## Features
 - Live CPU usage monitoring
