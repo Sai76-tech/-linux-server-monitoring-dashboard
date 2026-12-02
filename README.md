@@ -36,7 +36,7 @@ Hosted on Render.
 - WSGI Server: Gunicorn
 - Deployment Source: GitHub
 - Automatic database initialization during application startup
-- 
+
 ## Technologies Used
 - Ubuntu Linux
 - Python
@@ -70,7 +70,7 @@ monitoring-dashboard/
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/Sai76-tech/-linux-server-monitoring-dashboard.git
-cd YOUR_REPOSITORY_NAME
+cd -linux-server-monitoring-dashboard
 ```
 
 ### 2. Create a virtual environment
