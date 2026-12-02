@@ -364,3 +364,18 @@ h1 {
         max-height: 230px;
     }
 }
+/* LOGOUT BUTTON */
+.logout-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}

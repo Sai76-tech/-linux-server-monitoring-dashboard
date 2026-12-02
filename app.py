@@ -1,13 +1,55 @@
-from flask import Flask, jsonify, render_template, request
 import psutil
 import socket
 import platform
 from datetime import datetime
 import sqlite3
 from pathlib import Path
+import os
+from flask import Flask, jsonify, render_template, request, redirect, url_for, flash
+from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
+from werkzeug.security import check_password_hash
+from dotenv import load_dotenv
+from flask_wtf.csrf import CSRFProtect
+
+load_dotenv()
 
 app = Flask(__name__)
+
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+csrf = CSRFProtect(app)
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+AUTH_USERNAME = os.environ["AUTH_USERNAME"]
+AUTH_PASSWORD_HASH = os.environ["AUTH_PASSWORD_HASH"]
 DB_PATH = Path(__file__).resolve().parent / "monitoring.db"
+
+# Login Manager Configuration
+login_manager = LoginManager()
+login_manager.login_view = "login"
+login_manager.init_app(app)
+
+
+# Dashboard User
+class DashboardUser(UserMixin):
+    def __init__(self, username):
+        self.id = username
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    if user_id == AUTH_USERNAME:
+        return DashboardUser(user_id)
+
+    return None
+
+@login_manager.unauthorized_handler
+def unauthorized():
+    if request.path.startswith("/api/"):
+        return jsonify({"error": "Authentication required"}), 401
+
+    return redirect(url_for("login"))
 
 # Save Metrics in SQLite Database
 def save_metrics(data):
@@ -40,15 +82,48 @@ previous_sent = psutil.net_io_counters().bytes_sent
 previous_received = psutil.net_io_counters().bytes_recv
 previous_time = datetime.now().timestamp()
 
+# Login Page
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    if current_user.is_authenticated:
+        return redirect(url_for("home"))
+
+    if request.method == "POST":
+
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        if (
+            username == AUTH_USERNAME
+            and check_password_hash(AUTH_PASSWORD_HASH, password)
+        ):
+            user = DashboardUser(username)
+            login_user(user)
+
+            return redirect(url_for("home"))
+
+        flash("Invalid username or password.")
+
+    return render_template("login.html")
+
+# Logout
+@app.route("/logout", methods=["POST"])
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for("login"))
 
 # Home Page
 @app.route("/")
+@login_required
 def home():
     return render_template("index.html")
 
 
 # Historical Analytics API
 @app.route("/api/history")
+@login_required
 def history():
 
     hours = request.args.get("hours", default=1, type=int)
@@ -78,6 +153,7 @@ def history():
 
 # Live Server Metrics API
 @app.route("/api/metrics")
+@login_required
 def metrics():
 
     global previous_sent, previous_received, previous_time

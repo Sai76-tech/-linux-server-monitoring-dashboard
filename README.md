@@ -51,7 +51,7 @@ monitoring-dashboard/
 
 ### 1. Clone the repository
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Sai76-tech/-linux-server-monitoring-dashboard.git
 cd YOUR_REPOSITORY_NAME
 ```
 

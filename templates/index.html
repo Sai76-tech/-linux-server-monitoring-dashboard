@@ -25,6 +25,11 @@
         <div class="update-info">
             Last Updated: <span id="last-updated">Waiting...</span>
         </div>
+        <form method="POST" action="{{ url_for('logout') }}">
+         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="logout-button">Logout</button>
+        </form>
+
     </header>
 
     <section class="server-info">
