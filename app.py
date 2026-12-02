@@ -10,6 +10,7 @@ from flask_login import LoginManager, UserMixin, login_user, logout_user, login_
 from werkzeug.security import check_password_hash
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFProtect
+from database import create_database
 
 load_dotenv()
 
@@ -24,7 +25,7 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 AUTH_USERNAME = os.environ["AUTH_USERNAME"]
 AUTH_PASSWORD_HASH = os.environ["AUTH_PASSWORD_HASH"]
 DB_PATH = Path(__file__).resolve().parent / "monitoring.db"
-
+create_database()
 # Login Manager Configuration
 login_manager = LoginManager()
 login_manager.login_view = "login"
