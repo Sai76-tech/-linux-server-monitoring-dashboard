@@ -3,7 +3,11 @@
 
 ## Project Overview
 A web-based Linux Server Monitoring Dashboard built using Python, Flask, SQLite, HTML, CSS, and JavaScript. It monitors system resources and displays real-time and historical data through interactive graphs.
+## Live Demo
 
+[Open Live Dashboard](https://linux-server-monitoring-dashboard.onrender.com)
+
+Hosted on Render.
 ## Features
 - Live CPU usage monitoring
 - RAM usage monitoring
@@ -18,7 +22,21 @@ A web-based Linux Server Monitoring Dashboard built using Python, Flask, SQLite,
   - Last 7 Days
 - SQLite database for storing monitoring records
 - Flask-based REST API
+## Security Features
 
+- User authentication
+- Password hashing
+- CSRF protection
+- Protected dashboard and API routes
+- Environment variables for sensitive configuration
+- Sensitive files excluded using .gitignore
+## Cloud Deployment
+
+- Platform: Render
+- WSGI Server: Gunicorn
+- Deployment Source: GitHub
+- Automatic database initialization during application startup
+- 
 ## Technologies Used
 - Ubuntu Linux
 - Python
